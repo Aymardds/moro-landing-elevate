@@ -1,5 +1,15 @@
 import { motion } from "framer-motion";
-import { memo } from "react";
+import { memo, useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
+import {
+  DEFAULT_PARTNERS,
+  getPartnerHeightClass,
+  isValidPartnerLogoUrl,
+  normalizePartnerWebsiteUrl,
+  type PartnerSeed,
+} from "@/lib/partners";
+
+type DisplayPartner = PartnerSeed & { id?: string };
 
 const stats = [
   { value: "+730", label: "Opérations enregistrées" },
@@ -30,6 +40,29 @@ const testimonials = [
 ];
 
 export const TrustSection = memo(() => {
+  const [partners, setPartners] = useState<DisplayPartner[]>(DEFAULT_PARTNERS);
+
+  useEffect(() => {
+    let active = true;
+    const fetchPartners = async () => {
+      const { data, error } = await supabase
+        .from("partners")
+        .select("id, name, logo_url, website_url, height_class, display_order, is_active")
+        .eq("is_active", true)
+        .order("display_order", { ascending: true })
+        .order("created_at", { ascending: true });
+
+      if (active && !error && data && data.length > 0) {
+        setPartners(data.filter((partner) => isValidPartnerLogoUrl(partner.logo_url)));
+      }
+    };
+
+    fetchPartners();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <section className="section-padding bg-background section-deferred">
       <div className="container-tight">
@@ -130,48 +163,41 @@ export const TrustSection = memo(() => {
             Ils soutiennent notre mission
           </p>
           <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
-            {[
-              {
-                name: "Days for Girls",
-                logo: "/partners/days-for-girls.jpg",
-              },
-              {
-                name: "MIPSE",
-                logo: "/partners/mipse.jpg",
-              },
-              {
-                name: "ONG Jeunes Espoir",
-                logo: "/partners/ong-jeunes-espoir.jpg",
-              },
-              {
-                name: "CDPAO",
-                logo: "/partners/cdpao.png",
-              },
-              {
-                name: "AERSP",
-                logo: "/partners/aersp.jpg",
-              },
-              {
-                name: "Impose",
-                logo: "/partners/impose.png",
-                className: "h-9 w-auto",
-              },
-              {
-                name: "Allo Finance - Cabinet d'expert-comptable",
-                logo: "/partners/logo-Allo-Finance-2.png",
-                className: "h-10 w-auto",
-              },
-            ].map((partner, i) => (
-              <img
-                key={i}
-                src={partner.logo}
-                alt={partner.name}
-                title={partner.name}
-                loading="lazy"
-                decoding="async"
-                className={`${partner.className || "h-16 w-auto"} object-contain grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100`}
-              />
-            ))}
+            {partners.map((partner, i) => {
+              const websiteUrl = partner.website_url
+                ? normalizePartnerWebsiteUrl(partner.website_url)
+                : "";
+              const logoImg = (
+                <img
+                  src={partner.logo_url}
+                  alt={partner.name}
+                  title={partner.name}
+                  loading="lazy"
+                  decoding="async"
+                  className={`${getPartnerHeightClass(partner.height_class)} object-contain grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100`}
+                />
+              );
+
+              return websiteUrl ? (
+                <a
+                  key={partner.id || `${partner.name}-${i}`}
+                  href={websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={partner.name}
+                  className="inline-flex items-center"
+                >
+                  {logoImg}
+                </a>
+              ) : (
+                <span
+                  key={partner.id || `${partner.name}-${i}`}
+                  className="inline-flex items-center"
+                >
+                  {logoImg}
+                </span>
+              );
+            })}
           </div>
         </motion.div>
       </div>

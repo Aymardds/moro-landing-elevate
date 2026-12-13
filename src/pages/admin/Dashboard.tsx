@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { supabase, type BlogPost, type EdufiZone } from "@/lib/supabase";
+import { supabase, type BlogPost, type EdufiZone, type Partner } from "@/lib/supabase";
+import { PartnersManager } from "@/components/admin/PartnersManager";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 import { 
@@ -21,7 +22,8 @@ import {
     ChevronRight,
     Search,
     MapPin,
-    Save
+    Save,
+    Handshake
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -42,8 +44,10 @@ const AdminDashboard = () => {
     const [posts, setPosts] = useState<BlogPost[]>([]);
     const [requests, setRequests] = useState<ContactRequest[]>([]);
     const [zones, setZones] = useState<EdufiZone[]>([]);
+    const [partners, setPartners] = useState<Partner[]>([]);
+    const [partnersError, setPartnersError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
-    const [activeTab, setActiveTab] = useState<"blog" | "requests" | "zones">("blog");
+    const [activeTab, setActiveTab] = useState<"blog" | "requests" | "zones" | "partners">("blog");
     const [selectedRequest, setSelectedRequest] = useState<ContactRequest | null>(null);
     const [editingZone, setEditingZone] = useState<Partial<EdufiZone> | null>(null);
 
@@ -84,6 +88,20 @@ const AdminDashboard = () => {
             toast({ variant: "destructive", title: "Erreur Zones", description: zonesError.message });
         } else {
             setZones(zonesData as EdufiZone[]);
+        }
+
+        // Fetch Partners
+        const { data: partnersData, error: partnersFetchError } = await supabase
+            .from("partners")
+            .select("*")
+            .order("display_order", { ascending: true })
+            .order("created_at", { ascending: true });
+
+        if (partnersFetchError) {
+            setPartnersError(partnersFetchError.message);
+        } else {
+            setPartnersError(null);
+            setPartners((partnersData || []) as Partner[]);
         }
 
         setLoading(false);
@@ -249,6 +267,20 @@ const AdminDashboard = () => {
                             <MapPin className="w-5 h-5" />
                             <span className="font-semibold text-sm">Zones EDUFI</span>
                         </button>
+                        <button 
+                            onClick={() => setActiveTab("partners")}
+                            className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all ${activeTab === "partners" ? "bg-[#1e6641] text-white" : "text-white/40 hover:text-white hover:bg-white/5"}`}
+                        >
+                            <div className="flex items-center gap-3">
+                                <Handshake className="w-5 h-5" />
+                                <span className="font-semibold text-sm">Partenaires</span>
+                            </div>
+                            {partners.length > 0 && (
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-white/80">
+                                    {partners.length}
+                                </span>
+                            )}
+                        </button>
                     </nav>
                 </div>
 
@@ -266,12 +298,34 @@ const AdminDashboard = () => {
             {/* Main Content */}
             <div className="lg:pl-64 min-h-screen flex flex-col">
                 {/* Header Mobile/Tablet */}
-                <header className="bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between lg:hidden sticky top-0 z-10">
-                    <div className="flex items-center gap-2">
-                        <LayoutDashboard className="w-5 h-5 text-[#1e6641]" />
-                        <span className="font-bold text-[#0a1a0f]">Moro Admin</span>
+                <header className="bg-white border-b border-gray-100 px-6 py-4 lg:hidden sticky top-0 z-10 space-y-3">
+                    <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                            <LayoutDashboard className="w-5 h-5 text-[#1e6641]" />
+                            <span className="font-bold text-[#0a1a0f]">Moro Admin</span>
+                        </div>
+                        <button onClick={handleLogout} className="text-gray-400"><LogOut className="w-5 h-5" /></button>
                     </div>
-                    <button onClick={handleLogout} className="text-gray-400"><LogOut className="w-5 h-5" /></button>
+                    <div className="flex gap-2 overflow-x-auto pb-1">
+                        {([
+                            { id: "blog", label: "Blog" },
+                            { id: "requests", label: "Demandes" },
+                            { id: "zones", label: "Zones EDUFI" },
+                            { id: "partners", label: "Partenaires" },
+                        ] as const).map((tab) => (
+                            <button
+                                key={tab.id}
+                                onClick={() => setActiveTab(tab.id)}
+                                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
+                                    activeTab === tab.id
+                                        ? "bg-[#1e6641] text-white"
+                                        : "bg-gray-100 text-gray-600"
+                                }`}
+                            >
+                                {tab.label}
+                            </button>
+                        ))}
+                    </div>
                 </header>
 
                 <main className="flex-1 p-6 lg:p-10">
@@ -656,6 +710,15 @@ const AdminDashboard = () => {
                                 </div>
                             )}
                         </div>
+                    )}
+
+                    {activeTab === "partners" && (
+                        <PartnersManager
+                            partners={partners}
+                            loading={loading}
+                            loadError={partnersError}
+                            onRefresh={fetchData}
+                        />
                     )}
                 </main>
             </div>

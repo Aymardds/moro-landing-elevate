@@ -118,3 +118,54 @@ create policy "Authenticated users can manage zones"
 create or replace trigger update_edufi_zones_updated_at
   before update on public.edufi_zones
   for each row execute procedure update_updated_at_column();
+
+-- Partners Table
+create table if not exists public.partners (
+  id uuid default uuid_generate_v4() primary key,
+  name text not null,
+  logo_url text not null,
+  website_url text not null default '',
+  height_class text not null default 'h-16',
+  display_order integer not null default 0,
+  is_active boolean not null default true,
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+  updated_at timestamp with time zone default timezone('utc'::text, now()) not null
+);
+
+-- Enable RLS
+alter table public.partners enable row level security;
+
+-- Allow anyone to read active partners
+drop policy if exists "Anyone can read active partners" on public.partners;
+create policy "Anyone can read active partners"
+  on public.partners
+  for select
+  using (is_active = true);
+
+-- Allow authenticated users to manage partners
+drop policy if exists "Authenticated users can manage partners" on public.partners;
+create policy "Authenticated users can manage partners"
+  on public.partners
+  for all
+  to authenticated
+  using (true)
+  with check (true);
+
+-- Trigger for updated_at
+create or replace trigger update_partners_updated_at
+  before update on public.partners
+  for each row execute procedure update_updated_at_column();
+
+-- Seed default partners when table is empty
+insert into public.partners (name, logo_url, height_class, display_order, is_active)
+select v.name, v.logo_url, v.height_class, v.display_order, true
+from (values
+  ('Days for Girls', '/partners/days-for-girls.jpg', 'h-16', 1),
+  ('MIPSE', '/partners/mipse.jpg', 'h-16', 2),
+  ('ONG Jeunes Espoir', '/partners/ong-jeunes-espoir.jpg', 'h-16', 3),
+  ('CDPAO', '/partners/cdpao.png', 'h-16', 4),
+  ('AERSP', '/partners/aersp.jpg', 'h-16', 5),
+  ('Impose', '/partners/impose.png', 'h-9', 6),
+  ('Allo Finance - Cabinet d''expert-comptable', '/partners/logo-Allo-Finance-2.png', 'h-10', 7)
+) as v(name, logo_url, height_class, display_order)
+where not exists (select 1 from public.partners);
