@@ -10,9 +10,9 @@ interface SEOProps {
 }
 
 export const SEO = ({
-    title = "Moro — Gérez votre activité & accédez au financement en Afrique",
-    description = "Moro est l'application de gestion financière inclusive pour entrepreneurs, coopératives, agriculteurs et PME en Afrique. +2 000 utilisateurs. Saisie vocale en français, anglais, bambara, malinké et arabe. Bilan OHADA automatique & accès au microfinancement.",
-    keywords = "gestion financière Afrique, coopérative, association, GIE, microfinance, cotisation, tontine, épargne, OHADA, SYSCOA, bilan, scoring financier, bambara, malinké, arabe, inclusion financière, micro-entrepreneur, PME Afrique",
+    title = "Moro — Application gestion financière Afrique & financement PME",
+    description = "Moro est l'application gestion financière Afrique pour entrepreneurs, coopératives agricoles, commerçants, associations et PME en Côte d'Ivoire (Abidjan), Sénégal, Mali, Burkina Faso, Cameroun et Guinée : comptabilité OHADA, saisie vocale (bambara, malinké, français, anglais, arabe), gestion de tontine, scoring financier et microfinance.",
+    keywords = "application gestion financière Afrique, application de comptabilité pour PME Afrique, logiciel de gestion pour micro-entrepreneur Côte d'Ivoire, bilan OHADA automatique, générer bilan SYSCOHADA, application comptabilité OHADA, saisie vocale comptabilité, application comptabilité vocale, scoring financier, score de crédit entrepreneur, accès au microfinancement, comment obtenir un microcrédit, application cotisation tontine, gestion de tontine, gestion de coopérative agricole application, logiciel gestion association, GIE, application de gestion pour agriculteur, application pour commerçant, boutiquier, application gestion cotisations et épargne, application comptabilité Abidjan, gestion financière PME Côte d'Ivoire, microfinance Côte d'Ivoire entrepreneur, Sénégal, Mali, Burkina Faso, Cameroun, Guinée, comment faire un bilan OHADA simplement, comment tenir la comptabilité de sa coopérative, comment obtenir un financement pour ma PME en Afrique, application pour suivre ses ventes et dépenses sur téléphone, application de gestion gratuite pour entrepreneur africain",
     ogImage = "https://www.moro-apps.net/og-moro.jpg",
     ogType = "website",
     canonical = "https://www.moro-apps.net"

@@ -8,16 +8,22 @@ import { BusinessImpact } from "@/components/business/BusinessImpact";
 import { BusinessTools } from "@/components/business/BusinessTools";
 import { BusinessPricing } from "@/components/business/BusinessPricing";
 import { SEO } from "@/components/SEO";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const Business = () => {
+    const location = useLocation();
+    const canonicalUrl =
+        location.pathname === "/comptabilite-pme-afrique"
+            ? "https://www.moro-apps.net/comptabilite-pme-afrique"
+            : "https://www.moro-apps.net/business";
+
     return (
         <div className="min-h-screen">
             <SEO
-                title="Moro Business - Comptabilité OHADA & Certification"
-                description="Moro Business transforme vos opérations quotidiennes en bilan conforme SYSCOA/OHADA certifiable. La solution pour les entreprises et coopératives en Afrique."
-                keywords="moro business, comptabilité OHADA, SYSCOA, certification financière, gestion coopérative, Afrique, microfinance"
-                canonical="https://www.moro-apps.net/business"
+                title="Application de comptabilité pour PME Afrique — Bilan OHADA | Moro Business"
+                description="Moro Business est l'application de comptabilité pour PME Afrique : gestion financière PME Côte d'Ivoire (Abidjan), Sénégal, Mali, Burkina Faso, Cameroun et Guinée. Générez un bilan SYSCOHADA automatique, certifiable pour le microfinancement."
+                keywords="application de comptabilité pour PME Afrique, application comptabilité OHADA, bilan OHADA automatique, générer bilan SYSCOHADA, gestion financière PME Côte d'Ivoire, application comptabilité Abidjan, comment faire un bilan OHADA simplement, comment tenir la comptabilité de sa coopérative, comment obtenir un financement pour ma PME en Afrique, gestion de coopérative agricole application, logiciel gestion association, GIE, moro business"
+                canonical={canonicalUrl}
                 ogType="website"
             />
             <Header />

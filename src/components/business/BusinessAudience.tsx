@@ -4,23 +4,23 @@ import { Building2, Landmark, Users, Sprout } from "lucide-react";
 const audiences = [
     {
         icon: Building2,
-        title: "PMEs",
-        description: "Digitalisez vos encaissements et paiements pour vous concentrer sur votre cœur de métier. Une gestion financière simplifiée pour une croissance accélérée.",
+        title: "PME, Commerçants & Boutiquiers",
+        description: "Application de comptabilité pour PME et boutiquiers en Côte d'Ivoire (Abidjan), Sénégal, Mali, Burkina Faso et Cameroun : suivez vos encaissements, stocks et bilans OHADA.",
     },
     {
         icon: Landmark,
-        title: "Associations",
-        description: "ONG, associations communautaires, clubs. Simplifiez la gestion des cotisations et des projets en centralisant vos finances.",
+        title: "Associations & GIE",
+        description: "Logiciel gestion association, ONG et GIE : simplifiez la gestion des cotisations et épargne, centralisez les projets et garantissez une transparence financière totale.",
     },
     {
         icon: Users,
-        title: "Groupements",
-        description: "Groupements d'intérêt économique, tontines formalisées, mutuelles de santé. Une transparence totale pour tous vos membres.",
+        title: "Tontines & Mutuelles",
+        description: "Application cotisation tontine et gestion de tontine formalisée : suivez chaque membre, chaque tour et automatisez les rappels de cotisations.",
     },
     {
         icon: Sprout,
-        title: "Coopératives",
-        description: "Coopératives agricoles, d'épargne et de crédit, de production. Gérez vos membres et vos finances efficacement avec des outils adaptés.",
+        title: "Coopératives agricoles & Agriculteurs",
+        description: "Application de gestion de coopérative agricole et outil pour agriculteur (français, bambara, malinké, arabe) : gérez membres, récoltes et accès au microcrédit.",
     },
 ];
 

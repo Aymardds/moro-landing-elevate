@@ -8,7 +8,8 @@ const footerLinks = {
     links: [
       { label: "Fonctionnalités", href: "/#features", internal: false },
       { label: "Tarifs", href: "/#pricing", internal: false },
-      { label: "Moro Business", href: "/business", internal: true },
+      { label: "Moro Business (PME)", href: "/comptabilite-pme-afrique", internal: true },
+      { label: "Micro-entrepreneur CI", href: "/logiciel-gestion-micro-entrepreneur-cote-divoire", internal: true },
       { label: "Mises à jour", href: "/blog", internal: true },
     ],
   },
@@ -49,7 +50,8 @@ const socialLinks = [
 export const Footer = () => {
     // Prefetch routes on hover
     const prefetchRoute = (path: string) => {
-      if (path === '/business') import('../../pages/Business');
+      if (path === '/business' || path === '/comptabilite-pme-afrique') import('../../pages/Business');
+      if (path === '/logiciel-gestion-micro-entrepreneur-cote-divoire') import('../../pages/MicroEntrepreneurCI');
       if (path === '/blog') import('../../pages/Blog');
       if (path === '/gallery') import('../../pages/Gallery');
       if (path === '/cgu') import('../../pages/CGU');

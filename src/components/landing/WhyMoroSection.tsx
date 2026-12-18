@@ -43,7 +43,7 @@ const benefits = [
     icon: Globe,
     title: "Pensé pour les réalités africaines",
     description:
-      "Moro accompagne les entrepreneurs, agriculteurs, artisans, commerçants, coopératives et PME dans leur transition vers une gestion plus structurée, en ville comme dans les zones rurales et périurbaines. Avec des dispositifs terrain comme EDUFI, la digitalisation devient accessible au plus près des bénéficiaires.",
+      "Moro accompagne la gestion financière des PME et entrepreneurs en Côte d'Ivoire (Abidjan), au Sénégal, au Mali, au Burkina Faso, au Cameroun et en Guinée. Grâce au français, à l'anglais, à l'arabe, au bambara et au malinké (particulièrement prisés au Mali et en Guinée), la digitalisation devient accessible partout.",
   },
 ];
 

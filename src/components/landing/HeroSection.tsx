@@ -44,11 +44,14 @@ export const HeroSection = () => {
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-foreground leading-tight mb-6">
-              <span className="text-gradient font-montserrat font-black"> Une Solution Simple, Fiable et Inclusive</span>
+              <span className="text-gradient font-montserrat font-black">L'application de gestion financière en Afrique</span>{" "}
+              <span className="block text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground/90 mt-2">
+                simple, vocale et inclusive
+              </span>
             </h1>
 
             <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 mb-8">
-              Moro vous aidera à organiser, gérer vos ressources et vous accompagne dans le financement de votre projet.
+              Suivez vos ventes et dépenses sur téléphone, générez votre bilan OHADA automatique et accédez au microfinancement en Côte d'Ivoire (Abidjan), au Sénégal, au Mali, au Burkina Faso, au Cameroun et en Guinée.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start w-full sm:w-auto">
@@ -94,7 +97,7 @@ export const HeroSection = () => {
                 className="relative z-10 w-full h-auto object-contain drop-shadow-2xl"
                 loading="eager"
                 decoding="async"
-                // @ts-ignore
+                // @ts-expect-error fetchpriority is a valid DOM attribute not typed in React 18
                 fetchpriority="high"
                 width="1024"
                 height="682"

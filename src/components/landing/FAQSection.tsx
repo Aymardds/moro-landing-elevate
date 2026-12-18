@@ -51,6 +51,31 @@ const faqs = [
     answer:
       "Notre équipe est disponible via le chat intégré dans l'application, par e-mail à support@moro-apps.net, ou via nos réseaux sociaux. Le support prioritaire est inclus dans les offres Business.",
   },
+  {
+    question: "Comment faire un bilan OHADA simplement ?",
+    answer:
+      "Avec Moro, chaque vente, dépense ou opération enregistrée (par texte, note vocale ou scan de facture) alimente automatiquement votre comptabilité. Vous générez votre bilan SMT conforme SYSCOA/OHADA en un clic, prêt à être exporté en PDF ou Excel et partagé par WhatsApp.",
+  },
+  {
+    question: "Comment tenir la comptabilité de sa coopérative ?",
+    answer:
+      "L'offre Moro GIE et Moro Business permet aux coopératives, tontines et groupements de suivre les cotisations des membres, centraliser la caisse commune, gérer plusieurs projets et produire des rapports financiers transparents et conformes OHADA, même en mode hors-ligne.",
+  },
+  {
+    question: "Comment obtenir un financement pour ma PME en Afrique ?",
+    answer:
+      "Moro construit votre scoring financier à partir de vos transactions réelles, propose un simulateur de crédit intégré et permet de certifier votre bilan pour présenter un dossier solide auprès de nos Institutions de Microfinance (IMF) partenaires en Afrique.",
+  },
+  {
+    question: "Quelle application pour suivre ses ventes et dépenses sur téléphone ?",
+    answer:
+      "Moro est une application mobile pensée pour suivre ses ventes, dépenses, stocks et créances clients directement sur téléphone Android ou iOS. Grâce à l'assistant vocal MiA (français, anglais, bambara, malinké, arabe) et au scan de reçus, vous enregistrez vos opérations en quelques secondes.",
+  },
+  {
+    question: "Existe-t-il une application de gestion gratuite pour entrepreneur africain ?",
+    answer:
+      "Vous pouvez télécharger Moro gratuitement sur Google Play et l'App Store pour démarrer sur mobile. L'application propose ensuite des formules accessibles sans engagement dès 200 FCFA/24h (Moro Journée) ou 900 FCFA/mois (Moro Essentiel) pour débloquer le bilan OHADA et l'assistance financement.",
+  },
 ];
 
 const FAQItem = memo(

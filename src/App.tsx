@@ -23,6 +23,7 @@ const BlogEditor = lazy(() => import("./pages/admin/BlogEditor"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const CGU = lazy(() => import("./pages/CGU"));
 const Edufi = lazy(() => import("./pages/Edufi"));
+const MicroEntrepreneurCI = lazy(() => import("./pages/MicroEntrepreneurCI"));
 
 const queryClient = new QueryClient();
 
@@ -76,6 +77,8 @@ const App = () => {
               <Routes>
                 <Route path="/" element={<Index />} />
                 <Route path="/business" element={<Business />} />
+                <Route path="/comptabilite-pme-afrique" element={<Business />} />
+                <Route path="/logiciel-gestion-micro-entrepreneur-cote-divoire" element={<MicroEntrepreneurCI />} />
                 <Route path="/gallery" element={<Gallery />} />
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/:slug" element={<BlogDetail />} />

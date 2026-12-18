@@ -12,37 +12,37 @@ import appDashboardMockup from "@/assets/app-features-mockup.webp";
 const features = [
   {
     icon: Wallet,
-    title: "Gestion des opérations courantes",
+    title: "Saisie vocale & comptabilité vocale",
     description: (
       <>
-        Moro organise, planifie les opérations financières liées à un projet par catégorie, assisté par la technologie OCR, note vocale et textuelle en <strong className="font-bold text-foreground">français</strong>, <strong className="font-bold text-foreground">anglais</strong>, <strong className="font-bold text-foreground">bambara</strong>, <strong className="font-bold text-foreground">malinké</strong> et <strong className="font-bold text-foreground">arabe</strong>.
+        Notre <strong className="font-bold text-foreground">application de comptabilité vocale</strong> enregistre ventes, dépenses et reçus (OCR) par note vocale ou texte en <strong className="font-bold text-foreground">français</strong>, <strong className="font-bold text-foreground">anglais</strong>, <strong className="font-bold text-foreground">bambara</strong>, <strong className="font-bold text-foreground">malinké</strong> (Mali, Guinée) et <strong className="font-bold text-foreground">arabe</strong>.
       </>
     ),
   },
   {
     icon: Activity,
-    title: "Analyse de flux financiers",
-    description: "Moro génère un tableau de bord analytique de projet et des variations graphiques de vos opérations financières 24h/7 pour vous aider a prendre de meilleures décisions.",
+    title: "Application comptabilité OHADA",
+    description: "Transformez vos opérations quotidiennes en tableau de bord analytique 24h/7 et suivez vos flux financiers pour générer votre bilan SYSCOHADA conforme sans effort.",
   },
   {
     icon: Users,
-    title: "Gestion des utilisateurs",
-    description: "Déléguez des droits d'accès à vos collaborateurs et partenaires pour une meilleure performance.",
+    title: "Application cotisation & gestion de tontine",
+    description: "Gérez vos membres, cycles de cotisations, épargne et caisse commune : une gestion de tontine et de groupement transparente avec droits d'accès délégués.",
   },
   {
     icon: BrainCircuit,
-    title: "Assistance projet par l'IA",
-    description: "Notre assistant doté d'IA vous aide à peaufiner votre demande de financement afin d'avoir de meilleurs scorings sans tracas.",
+    title: "Scoring financier & score de crédit entrepreneur",
+    description: "Notre assistant IA calcule votre scoring financier à partir de vos transactions réelles pour bâtir un score de crédit entrepreneur solide et certifiable.",
   },
   {
     icon: BarChart3,
-    title: "Résultat d'exploitation",
-    description: "Création et gestion de projets illimité, Moro vous donne une vision claire de la rentabilité de vos projets.",
+    title: "Bilan OHADA automatique & SYSCOHADA",
+    description: "Générez un bilan OHADA automatique et votre résultat d'exploitation en PDF ou Excel, prêts à être partagés par WhatsApp et acceptés par les partenaires financiers.",
   },
   {
     icon: Network,
-    title: "Mise en relation avec des investisseurs",
-    description: "Moro vous connecte directement aux investisseurs et institutions financières via sa marketplace MoroScore",
+    title: "Accès au microfinancement & microcrédit",
+    description: "Vous vous demandez comment obtenir un microcrédit ? MoroScore vous connecte directement aux IMF partenaires en Côte d'Ivoire, Sénégal, Mali, Burkina Faso et Cameroun.",
   },
 ];
 

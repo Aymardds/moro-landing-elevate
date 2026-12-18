@@ -3,25 +3,29 @@ import audienceImage from "@/assets/impact/impact-6.jpg";
 
 const audiences = [
   {
-    emoji: "💼",
-    title: "Secteur informel",
-    description: "Marchands, artisans, micro-entrepreneurs. Formalisez votre activité et accédez au crédit.",
-
+    emoji: "🏪",
+    title: "Commerçants & Boutiquiers",
+    description: "L'application pour commerçant et boutiquier : suivez vos ventes, dépenses, stocks et créances clients sur téléphone, même hors-ligne.",
+  },
+  {
+    emoji: "🌾",
+    title: "Agriculteurs",
+    description: "Une application de gestion pour agriculteur adaptée au terrain (y compris en bambara et malinké) pour suivre campagnes, intrants et récoltes.",
+  },
+  {
+    emoji: "🚜",
+    title: "Coopératives agricoles",
+    description: "Votre application de gestion de coopérative agricole : centralisez les membres, la production, les apports et les états financiers OHADA.",
   },
   {
     emoji: "🏛️",
-    title: "Associations",
-    description: "ONG, associations communautaires, clubs. Simplifiez la gestion des cotisations et des projets.",
+    title: "Associations & GIE",
+    description: "Un logiciel de gestion pour association, ONG et GIE : pilotez projets, budgets, membres et bilans avec une traçabilité complète.",
   },
   {
-    emoji: "👥",
-    title: "Groupements",
-    description: "Groupements d'intérêt économique, tontines formalisées, mutuelles de santé.",
-  },
-  {
-    emoji: "🤝",
-    title: "Coopératives",
-    description: "Coopératives agricoles, d'épargne et de crédit, de production. Gérez vos membres et vos finances efficacement.",
+    emoji: "💰",
+    title: "Cotisations, Tontines & Épargne",
+    description: "L'application de gestion des cotisations et épargne idéale pour les tontines formalisées, mutuelles et groupements d'épargne.",
   },
 ];
 
@@ -57,7 +61,9 @@ export const AudienceSection = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="bg-card border border-border/50 rounded-xl p-5 hover:shadow-card transition-shadow"
+                  className={`bg-card border border-border/50 rounded-xl p-5 hover:shadow-card transition-shadow ${
+                    index === audiences.length - 1 ? "sm:col-span-2" : ""
+                  }`}
                 >
                   <span className="text-3xl mb-3 block">{audience.emoji}</span>
                   <h3 className="text-lg font-bold text-foreground mb-2">

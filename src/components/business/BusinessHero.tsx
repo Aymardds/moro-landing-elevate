@@ -38,20 +38,19 @@ export const BusinessHero = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.1 }}
-                    className="text-white text-4xl sm:text-5xl lg:text-7xl font-bold leading-[1.05] mb-8"
+                    className="text-white text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] mb-8"
                 >
-                    De la vente du jour<br />
-                    à l'<em className="italic text-[#4db87a] not-italic">état financier</em><br />
-                    certifié OHADA
+                    L'application de <em className="italic text-[#4db87a] not-italic">comptabilité pour PME en Afrique</em>,<br />
+                    certifiée OHADA
                 </motion.h1>
 
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.2 }}
-                    className="text-white/60 text-base sm:text-lg leading-relaxed max-w-md mb-12"
+                    className="text-white/60 text-base sm:text-lg leading-relaxed max-w-lg mb-12"
                 >
-                    Moro est la seule application mobile qui transforme vos opérations quotidiennes en bilan conforme SYSCOA/OHADA, exportable et certifiable — en un tap.
+                    De la vente du jour à l'état financier : générez un bilan SYSCOHADA automatique, exportable et certifiable pour vos PME et coopératives en Côte d'Ivoire (Abidjan), au Sénégal, au Mali, au Burkina Faso et au Cameroun.
                 </motion.p>
 
                 <motion.div
